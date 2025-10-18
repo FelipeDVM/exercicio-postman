@@ -1,0 +1,198 @@
+{
+	"info": {
+		"_postman_id": "c9f4eff0-5e1a-47fa-b0f7-2b23ad1ecae5",
+		"name": "Exercicio",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "49057998",
+		"_collection_link": "https://felipedvm-809080.postman.co/workspace/exercicio-~bc2a4ac2-2416-4be1-83e6-bdcfc4ac82c9/collection/49057998-c9f4eff0-5e1a-47fa-b0f7-2b23ad1ecae5?action=share&source=collection_link&creator=49057998"
+	},
+	"item": [
+		{
+			"name": "negativos",
+			"item": []
+		},
+		{
+			"name": "cadastrar usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 201\", function () {\r",
+							"    pm.response.to.have.status(201);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Usuário criado com sucesso\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"    pm.expect(res.message).to.eql(\"Cadastro realizado com sucesso\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"felipeTeste\",\r\n  \"email\": \"felipTeste.teste@example.com\",\r\n  \"password\": \"teste123\",\r\n  \"administrador\": \"true\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "listar usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Retorna lista de usuários\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"    pm.expect(res.quantidade).to.be.above(0);\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"felipeTeste\",\r\n  \"email\": \"felipTeste.teste@example.com\",\r\n  \"password\": \"teste123\",\r\n  \"administrador\": \"true\"\r\n}"
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "editar usuario",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Usuário atualizado\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"    pm.expect(res.message).to.eql(\"Registro alterado com sucesso\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n  \"nome\": \"felipeTeste\",\r\n  \"email\": \"felipTeste.teste@example.com\",\r\n  \"password\": \"nteste123\",\r\n  \"administrador\": \"false\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:3000/usuarios/NU3enUG0XEtu5zfm",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"NU3enUG0XEtu5zfm"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "deletar usuarios",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"pm.test(\"Status code is 200\", function () {\r",
+							"    pm.response.to.have.status(200);\r",
+							"});\r",
+							"\r",
+							"pm.test(\"Usuário removido\", function () {\r",
+							"    const res = pm.response.json();\r",
+							"    pm.expect(res.message).to.eql(\"Registro excluído com sucesso\");\r",
+							"});"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:3000/usuarios/NU3enUG0XEtu5zfm",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "3000",
+					"path": [
+						"usuarios",
+						"NU3enUG0XEtu5zfm"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
